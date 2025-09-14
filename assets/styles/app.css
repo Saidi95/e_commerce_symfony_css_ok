@@ -8,6 +8,7 @@ body {
     gap: 10px; /* espace entre les champs */
     max-width: 300px; /* largeur fixe sympa */
     width: 100%;
+    text-align: center;
 }
 
 .btn-block{
