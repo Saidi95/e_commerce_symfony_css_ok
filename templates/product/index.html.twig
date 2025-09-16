@@ -14,7 +14,8 @@
                 <th>Name</th>
                 <th>Description</th>
                 <th>Price</th>
-                <th>actions</th>
+                <th>Stock</th>
+                <th>Actions</th>
             </tr>
             </thead>
             <tbody>
@@ -23,20 +24,29 @@
                     <td>{{ product.id }}</td>
                     <td>{{ product.name }}</td>
                     <td>{{ product.description }}</td>
-                    <td>{{ product.price }}</td>
+                    <td>{{ product.price }}€</td>
                     <td>
-                        <a href="{{ path('app_product_show', {'id': product.id}) }}">show</a>
-                        <a href="{{ path('app_product_edit', {'id': product.id}) }}">edit</a>
+                        {% if product.stock > 0 %}
+                            {{ product.stock }}
+                        {% else %}
+                            <span class="text-bg-danger">Stock épuisé</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a class="btn btn-outline-primary" href="{{ path('app_product_show', {'id': product.id}) }}">Voir</a>
+                        <a class="btn btn-outline-success" href="{{ path('app_product_edit', {'id': product.id}) }}">Éditer</a>
+                        <a class="btn btn-outline-info" href="{{ path('app_product_stock_add', {'id': product.id}) }}">Ajouter le stock  </a>
+
                     </td>
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="5">aucun élement affiché</td>
+                    <td colspan="6">Aucun élément affiché</td>
                 </tr>
             {% endfor %}
             </tbody>
         </table>
 
-        <a href="{{ path('app_product_new') }}">Crée</a>
-    </div
+        <a class="btn btn-success" href="{{ path('app_product_new') }}">Créer</a>
+    </div>
 {% endblock %}

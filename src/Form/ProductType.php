@@ -6,8 +6,11 @@ use App\Entity\Product;
 use App\Entity\SubCategory;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\File;
+
 
 class ProductType extends AbstractType
 {
@@ -17,12 +20,30 @@ class ProductType extends AbstractType
             ->add('name')
             ->add('description')
             ->add('price')
-            ->add('subCategories', EntityType::class, [
-                'class' => SubCategory::class,
-                'choice_label' => 'name',
-                'multiple' => true,
+            ->add('image', FileType::class, [
+                'label' => 'Image du produit',
+                'required' => false,
+                'mapped' => false,
+                'constraints' => [
+                    new File([
+                        'maxSize' => '1024k',
+                        'mimeTypes' => [
+                            'image/jpeg',
+                            'image/png',
+                            'image/png'
+                        ],
+                        'mimeTypesMessage' => 'Votre image de produit doit être au format valide (png ou jpg/jpeg)',
+
+                    ])
+                ],
             ])
-        ;
+
+        -> add('subCategories', EntityType::class, [
+            'class' => SubCategory::class,
+            'choice_label' => 'name',
+            'multiple' => true,
+        ]);
+
     }
 
     public function configureOptions(OptionsResolver $resolver): void
