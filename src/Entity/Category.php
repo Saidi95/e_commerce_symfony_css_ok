@@ -18,6 +18,10 @@ class Category
     #[ORM\Column(length: 255,unique: true) ]
     private ?string $name = null;
 
+    #[ORM\Column(type: 'string', length: 255)]
+    private ?string $reason = 'Valeur par défaut';
+
+
     /**
      * @var Collection<int, SubCategory>
      */
@@ -45,6 +49,18 @@ class Category
 
         return $this;
     }
+    public function getReason(): ?string
+    {
+        return $this->reason;
+    }
+
+    public function setReason(string $reason): static
+    {
+        $this->reason = $reason;
+        return $this;
+    }
+
+
 
     /**
      * @return Collection<int, SubCategory>

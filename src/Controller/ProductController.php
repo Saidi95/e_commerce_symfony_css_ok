@@ -39,19 +39,17 @@ final class ProductController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $image = $form->get('image')->getData();
 
+            $image = $form->get('image')->getData();
+
             if ($image) {
                 $originalName = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
                 $safeFileName = $slugger->slug($originalName);
                 $newFileName  = $safeFileName . '-' . uniqid() . '.' . $image->guessExtension();
 
-                try {
-                    $image->move($this->getParameter('image_dir'), $newFileName);
-                    $product->setImage($newFileName);
-                } catch (FileException $e) {
-                    $this->addFlash('error', "Erreur lors de l'upload de l'image");
-                    return $this->redirectToRoute('app_product_new');
-                }
+                $image->move($this->getParameter('image_dir'), $newFileName);
+                $product->setImage($newFileName);
             }
+
 
             $entityManager->persist($product);
 

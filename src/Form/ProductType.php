@@ -26,10 +26,8 @@ class ProductType extends AbstractType
                 'mapped' => false,
                 'constraints' => [
                     new File([
-                        'maxSize' => '1024k',
                         'mimeTypes' => [
                             'image/jpeg',
-                            'image/png',
                             'image/png'
                         ],
                         'mimeTypesMessage' => 'Votre image de produit doit être au format valide (png ou jpg/jpeg)',
