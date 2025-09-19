@@ -34,4 +34,39 @@ h1,h2 {
     width: 100%;
 }
 
+.logo-navbar {
+    height: 100px;
+    vertical-align: middle;
+}
+@media (max-width: 768px) {
+    .logo-navbar {
+        height: 30px;
+    }
+}
+.navbar {
+    background-color: #FFFFFF;
+    color: #003366;
+    border-bottom: 1px solid #E0E0E0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.navbar a {
+    color: #003366;
+}
+
+.btn-primary {
+    background-color: #F4C430;
+    border-color: #F4C430;
+    color: #003366;
+}
+.carousel-inner img {
+    max-height: 400px;     /* hauteur max */
+    object-fit: cover;     /* rogne l’image sans la déformer */
+}
+
+
+
+
+
+
 
