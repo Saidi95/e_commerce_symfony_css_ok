@@ -20,24 +20,27 @@
     {% endblock %}
 </head>
 <body>
-{% block nav %}
-    {% include 'layouts/nav.html.twig' %}
-{% endblock %}
+<div class="page-wrapper d-flex flex-column min-vh-100">
+    {% block nav %}
+        {% include 'layouts/nav.html.twig' %}
+    {% endblock %}
 
-{% block body %}{% endblock %}
+    <main class="flex-grow-1">
+        {% block body %}{% endblock %}
+    </main>
 
-{% block footer %}
-    <footer class="bg-dark text-light mt-5 py-4">
-        <div class="container text-center">
-            <p class="mb-1">&copy; {{ "now"|date("Y") }} – Votre Boutique</p>
-            <p class="mb-0">
-                <a href="/contact.html" class="text-light text-decoration-none me-3">Contact</a>
-                <a href="#" class="text-light text-decoration-none me-3">Mentions légales</a>
-                <a href="#" class="text-light text-decoration-none">Politique de confidentialité</a>
-            </p>
-        </div>
-    </footer>
-{% endblock %}
-
+    {% block footer %}
+        <footer class="bg-dark text-light text-center py-3">
+            <div class="footer-container">
+                <p>&copy; 2025 NB-ONE. Tous droits réservés.</p>
+                <ul class="footer-links list-inline">
+                    <li class="list-inline-item"><a href="/mentions-legales" class="text-light">Mentions légales</a></li>
+                    <li class="list-inline-item"><a href="/confidentialite" class="text-light">Confidentialité</a></li>
+                    <li class="list-inline-item"><a href="/contact" class="text-light">Contact</a></li>
+                </ul>
+            </div>
+        </footer>
+    {% endblock %}
+</div>
 </body>
-</html>
+

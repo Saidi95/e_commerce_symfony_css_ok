@@ -20,7 +20,6 @@ final class UserController extends AbstractController
         ]);
     }
 
-    // Ajouter le rôle EDITOR (ne pas écraser les autres rôles)
     #[Route('/admin/user/{id}/to/editor', name: 'app_user_to_editor')]
     public function addEditorRole(EntityManagerInterface $entityManager, User $user): Response
     {
@@ -37,7 +36,6 @@ final class UserController extends AbstractController
         return $this->redirectToRoute('app_user');
     }
 
-    // Retirer le rôle EDITOR (conserver les autres rôles, ajouter ROLE_USER si aucun rôle restant)
     #[Route('/admin/user/{id}/remove/editor/role', name: 'app_user_remove_editor_role')]
     public function removeEditorRole(EntityManagerInterface $entityManager, User $user): Response
     {
@@ -57,7 +55,6 @@ final class UserController extends AbstractController
         return $this->redirectToRoute('app_user');
     }
 
-    // Suppression (POST + CSRF)
     #[Route('/admin/user/{id}/delete', name: 'app_user_delete', methods: ['POST'])]
     public function delete(Request $request, EntityManagerInterface $entityManager, User $user): Response
     {

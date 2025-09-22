@@ -1,5 +1,5 @@
 body {
-    background-color: skyblue;
+    background-color: wheat;
 }
 
 .login-form {
@@ -20,7 +20,7 @@ body {
     align-items: center;
     justify-content:center;
     width:100%;
-    height:100Vh;
+    height:100vh;
 }
 
 h1,h2 {
@@ -33,11 +33,26 @@ h1,h2 {
     object-fit: cover;
     width: 100%;
 }
+.card {
+    color:black; /* couleur du texte principale dans la carte */
+}
+
+.card-title {
+    color: #003366; /* couleur du titre */
+}
+
+.card-text {
+    color:black; /* couleur du texte descriptif */
+}
+
 
 .logo-navbar {
-    height: 100px;
-    vertical-align: middle;
+    height: 80px;
+    transform: scale(1.6);
+    transform-origin: center;
 }
+
+
 @media (max-width: 768px) {
     .logo-navbar {
         height: 30px;
@@ -51,7 +66,7 @@ h1,h2 {
 }
 
 .navbar a {
-    color: #003366;
+    color: black;
 }
 
 .btn-primary {
@@ -59,9 +74,63 @@ h1,h2 {
     border-color: #F4C430;
     color: #003366;
 }
-.carousel-inner img {
-    max-height: 400px;     /* hauteur max */
-    object-fit: cover;     /* rogne l’image sans la déformer */
+.carousel-item {
+    height: 400px;       /* par exemple */
+}
+.carousel-item img {
+    height: 100%;
+    width: auto;
+    object-fit: cover;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .nav-link:active,
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus,
+.navbar .dropdown-item:active,
+.navbar .btn:hover,
+.navbar .btn:focus,
+.navbar .btn:active {
+    background: none !important;
+    color: inherit !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+footer {
+    background-color: #222;
+    color: #eee;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer-links a {
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+.product-price {
+    color: #C21807; /* rouge élégant */
+    font-weight: bold;
+    font-size: 1.4rem;
 }
 
 
